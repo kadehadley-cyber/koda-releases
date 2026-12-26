@@ -9,6 +9,52 @@ Up to 1.2.3 this app was called Jarvis Desktop (its installers were
 `JarvisSetup-<version>.exe` and `Jarvis-<version>-….dmg`), and the notes on
 those releases below keep that name.
 
+## New in 1.3.1: KODA OS signs in to your K.O.D.A account
+
+Until now KODA OS, the desktop inside the app, was a demo that any password
+opened. From 1.3.1 it asks for the username or email and the password of your
+**K.O.D.A account**, the one your Worker keeps, and K.O.D.A's server checks
+every sign-in and every unlock. There is no demo account any more.
+
+- **It needs your Worker and the network.** The app's local server passes
+  your sign-in on to the Worker whose address you gave in set-up (the one
+  ending in `/ask`, at its `https://….workers.dev` address), and keeps
+  neither the password nor the session. Offline, or before that address is
+  saved, KODA OS says `K.O.D.A can't reach its server.` and offers
+  `Try again`.
+- **It needs an account on that Worker.** Whoever runs the Worker makes it,
+  or opens sign-up. A Worker deployed from an older copy of its repository
+  may not take the sign-in: deploy it again first.
+- **1.3.0 and older stay the demo.** An app that is already installed does
+  not change by itself; install this version over it. What you wrote in the
+  demo's files goes to the first account that signs in afterwards.
+- **Set-up is saved from the app's own window only**, once the app holds a
+  Worker address or a key (saved in set-up, or given in `KODA_URL` or
+  `KODA_API_KEY`): **⚙ SETTINGS** in that window works as before, and a
+  browser you open yourself on the same address can show the set-up page but
+  not save it. This is meant to keep another program on your computer from
+  changing where your password is sent. It does not cover a first run (until
+  the app holds an address or a key, set-up takes anyone on the computer),
+  nor a program that runs as you, which can change the app's settings file
+  itself. And when the app has no window of its own (no WebView2) it is a
+  weak lock: the key that marks the app's window goes to your default
+  browser, where other accounts and programs on the computer can get at it.
+- **What a suit or a home device says of itself is shown as plain text.**
+  The app takes the suit, a lamp or a plug to be whatever answers as one on
+  your network, and such a device names itself and its parts. Those names
+  are now checked before a page gets them and written as text, never as
+  markup. Before this, a machine on your network that answered as the suit
+  could give a part a name that ran as script in the app's window.
+- **Linking a Google calendar to the K.O.D.A account** (Integrations in KODA
+  OS) is done in a browser at your Worker's address, not inside the app.
+
+Before release, none of this could be tried in the app's real window, on
+Windows, macOS or Linux: it was tested through the app's own local server
+without the window, and the set-up page in a headless Chromium. If the app's
+own window says `Set-up is saved only from the window KODA Desktop opened
+itself…`, quit the app and start it again; if it still does, quit it and
+change `"url"` in `~/.koda/desktop.json` by hand.
+
 ## New in 1.3.0: KODA Desktop, Tor Browser, Google Calendar and the Robotics Lab
 
 Jarvis Desktop is now **KODA Desktop**. Your settings, the window's saved data
@@ -139,9 +185,10 @@ KODA opens on a setup screen. Paste your Worker URL and its API key, pick a
 city for the weather panel and the tickers you want, and press **Bring KODA
 online**. It downloads the speech model once (about 150 MB) and asks for
 microphone access. Change any of it later from **⚙ SETTINGS** in the HUD's top
-bar, and change the look from the **UI Studio** at http://127.0.0.1:8090/editor
-while the app is running. KODA OS, with Claude, DuckDuckGo, Tor Browser,
-Google Calendar and the Robotics Lab, is one click away in the same top bar.
+bar, in the app's own window, and change the look from the **UI Studio** at
+http://127.0.0.1:8090/editor while the app is running. KODA OS, with Claude,
+DuckDuckGo, Tor Browser, Google Calendar and the Robotics Lab, is one click
+away in the same top bar; it asks for your K.O.D.A account.
 
 ---
 
